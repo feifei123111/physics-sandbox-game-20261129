@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Boom Blocks — Physics Sandbox</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1280px; height:800px; overflow:hidden; background:#1b2340; font-family:Verdana, Geneva, sans-serif; }
+  #layout { display:flex; width:1280px; height:800px; }
+  #toolbar { width:168px; height:800px; background:linear-gradient(180deg,#2b3560,#1d2547); padding:10px 8px; display:flex; flex-direction:column; gap:6px; }
+  #toolbar h1 { color:#ffd93d; font-size:17px; text-align:center; letter-spacing:1px; margin-bottom:2px; }
+  #toolbar .sub { color:#9fb4ff; font-size:10px; text-align:center; margin-bottom:4px; }
+  .tool { border:3px solid #10142c; border-radius:10px; padding:7px 4px; font-size:14px; font-weight:bold; color:#10142c; cursor:pointer; text-align:center; }
+  .tool.active { outline:3px solid #ffffff; }
+  .scene-btn { background:#8ecae6; }
+  .danger { background:#ef476f; color:#fff; }
+  .util { background:#cdb4db; }
+  #hint { color:#dbe4ff; font-size:10px; line-height:1.5; margin-top:6px; }
+  #stage { position:relative; width:1112px; height:800px; }
+  canvas { display:block; }
+  #status { position:absolute; left:-9999px; }
+</style>
+</head>
+<body>
+<div id="layout">
+  <div id="toolbar">
+    <h1>BOOM BLOCKS</h1>
+    <div class="sub">PHYSICS SANDBOX</div>
+    <button class="tool" data-tool="box" style="background:#ffd93d">▣ Box</button>
+    <button class="tool" data-tool="ball" style="background:#ff8fab">● Ball</button>
+    <button class="tool" data-tool="plank" style="background:#c08552;color:#fff">▬ Plank</button>
+    <button class="tool" data-tool="wheel" style="background:#6ee7a0">◎ Wheel</button>
+    <button class="tool danger" data-tool="bomb">💣 Bomb</button>
+    <button class="tool" data-tool="sand" style="background:#f4d35e">∴ Sand</button>
+    <button class="tool" data-tool="water" style="background:#4cc9f0">≈ Water</button>
+    <button class="tool util" data-tool="erase">⌫ Eraser</button>
+    <button class="tool scene-btn" data-scene="tower">🏰 Build Tower</button>
+    <button class="tool scene-btn" data-scene="car">🚗 Build Car</button>
+    <button class="tool scene-btn" data-scene="house">🏠 Build House</button>
+    <button class="tool danger" data-action="explode">💥 BOOM!</button>
+    <button class="tool util" data-action="clear">🧹 Clear</button>
+    <div id="hint">Click / drag on the field to spawn &amp; fling parts. Drag a part to throw it. Click a bomb to detonate it. Space = explosion. C = clear. Stack a tower, then hit BOOM!</div>
+  </div>
+  <div id="stage">
+    <canvas id="game" width="1112" height="800"></canvas>
+    <div id="status" role="status"></div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
